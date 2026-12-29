@@ -209,5 +209,21 @@ img.onload=()=>{
 img.src=SHEET;
 addEventListener('resize',()=>{if(frames.length)layout()});
 </script>
+<audio id="music" src="music.mp3" loop preload="auto" playsinline></audio>
+<button id="snd" type="button" style="position:fixed;left:14px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:2;border:0;border-radius:18px;padding:8px 12px;background:#0008;color:#e3d4f5;font:700 14px ui-monospace,Menlo,monospace">🔇 Включить музыку</button>
+<script>
+(()=>{
+  const m=document.getElementById('music'),b=document.getElementById('snd');
+  let off=false; // выключил ли музыку сам пользователь
+  const show=()=>b.textContent=m.paused?'🔇 Включить музыку':'🔊';
+  const play=()=>{if(!off&&m.paused)m.play().catch(()=>{})};
+  m.addEventListener('play',show);m.addEventListener('pause',show);
+  b.addEventListener('click',()=>{off=!m.paused;off?m.pause():play()});
+  // телефоны разрешают звук только после касания
+  ['touchend','click'].forEach(e=>document.addEventListener(e,ev=>{if(ev.target!==b)play()}));
+  document.addEventListener('visibilitychange',()=>document.hidden?m.pause():play());
+  play();
+})();
+</script>
 </body>
 </html>
